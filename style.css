@@ -366,30 +366,3 @@ em { font-style: normal; background: var(--grad); background-size: 200% 100%; -w
 .stat span { margin-inline: auto; }
 @media (max-width: 640px) { .lab { height: 420px; } .lab-hint { bottom: 16px; } }
 
-/* PHILOSOPHY — dictionary entry for the name */
-.philo-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
-.philo-word { position: sticky; top: 120px; }
-.entry { position: relative; padding: .3em 0; }
-.entry-word { position: relative; font: 800 clamp(46px, 7.2vw, 112px)/1 var(--display); letter-spacing: -.045em; background: var(--grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; padding-bottom: .08em; }
-.orbit { position: absolute; left: -8%; top: 50%; width: 116%; height: auto; translate: 0 -50%; pointer-events: none; overflow: visible; }
-.orbit ellipse { stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 6px rgba(139,92,246,.7)); }
-.entry.in .orbit ellipse { animation: draw 2.4s var(--ease) .3s forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.entry-meta { margin-top: 18px; color: var(--mute); font-size: 15px; }
-.ipa { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; color: var(--lilac); margin-right: 8px; }
-.entry-meta i b { color: var(--text); font-weight: 600; }
-.defs { list-style: none; margin: 0; padding: 0; counter-reset: d; }
-.defs li { position: relative; counter-increment: d; padding: 22px 0 22px 64px; border-bottom: 1px solid var(--line); font: 500 clamp(18px, 1.7vw, 24px)/1.4 var(--body); letter-spacing: -.01em; color: #dfe2f7; transition: color .4s, padding-left .5s var(--ease); }
-.defs li:first-child { border-top: 1px solid var(--line); }
-.defs li::before { content: counter(d); position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(196,181,253,.25); font: 600 14px var(--display); color: var(--lilac); transition: background .4s, color .4s, box-shadow .4s; }
-@media (hover: hover) {
-  .defs li:hover { color: #fff; padding-left: 74px; }
-  .defs li:hover::before { background: linear-gradient(140deg, #a78bfa, #4f46e5); color: #fff; border-color: transparent; box-shadow: 0 0 24px rgba(139,92,246,.6); }
-}
-.quote { margin: 32px 0 0; padding: clamp(26px, 3vw, 40px) clamp(24px, 3vw, 40px) clamp(26px, 3vw, 40px) clamp(56px, 5vw, 76px); }
-.quote::marker { content: none; }
-.quote p { position: relative; font: 500 clamp(18px, 1.7vw, 24px)/1.5 var(--body); color: #eef0ff; }
-.quote p::before { content: '✦'; position: absolute; left: clamp(-40px, -3.2vw, -34px); top: .1em; font-size: 22px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.philo-end { margin-top: 40px; font: 600 clamp(22px, 2.6vw, 38px)/1.2 var(--display); letter-spacing: -.03em; }
-@media (max-width: 900px) { .philo-grid { grid-template-columns: 1fr; gap: 40px; } .philo-word { position: static; } }
-@media (max-width: 520px) { .defs li { padding: 18px 0 18px 52px; font-size: 17px; } .defs li::before { width: 34px; height: 34px; font-size: 12px; } .quote { padding-left: 50px; } .quote p { font-size: 17px; } .quote p::before { left: -30px; } }
