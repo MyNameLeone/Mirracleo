@@ -190,7 +190,16 @@ $$('.lang button').forEach(b => b.addEventListener('click', () => {
 function splitHero() {
   let i = 0;
   $$('.hero-title [data-split]').forEach(line => {
-    line.innerHTML = line.textContent.trim().split(/[ \t\n]+/).map(w => `<span class="w"><span style="--i:${i++}">${w}</span></span>`).join(' ');
+    const words = line.textContent.trim().split(/[ \t\n]+/);
+    if (line.classList.contains('grad')) {
+      /* "magic" line: letters materialise one by one, a wave of light runs through them, sparkles twinkle around */
+      const n = words.join('').length; let c = 0;
+      line.innerHTML = '<span class="magic">' + words.map(w => '<span class="mw">' + [...w].map(ch =>
+        `<span class="ch" data-ch="${ch}" style="--c:${c++};--n:${n}">${ch}</span>`).join('') + '</span>').join(' ') +
+        Array.from({ length: 9 }, (_, k) => `<i class="spark" style="--x:${(4 + Math.random() * 92).toFixed(1)}%;--y:${(-8 + Math.random() * 112).toFixed(1)}%;--s:${Math.round(9 + Math.random() * 13)}px;--t:${(2.2 + Math.random() * 2.6).toFixed(2)}s;--dl:${(1.8 + k * .45 + Math.random()).toFixed(2)}s"></i>`).join('') + '</span>';
+    } else {
+      line.innerHTML = words.map(w => `<span class="w"><span style="--i:${i++}">${w}</span></span>`).join(' ');
+    }
   });
   $('.hero-title').setAttribute('aria-label', $$('.hero-title .line').map(l => l.textContent).join(' '));
 }
@@ -199,6 +208,8 @@ $$('#editor .ln').forEach((l, i) => l.style.setProperty('--l', i));
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $('#editor').classList.add('typed'); o.disconnect(); } }, { threshold: .4 }).observe($('#editor'));
 
 applyLang(pickLang(), false);
+/* pause the hero's endless CSS loops when it is off screen */
+new IntersectionObserver(([e]) => $('.hero').classList.toggle('idle', !e.isIntersecting)).observe($('.hero'));
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
 $('#year').textContent = new Date().getFullYear();
 
