@@ -395,3 +395,9 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
 
 
 .stat strong.inf { font-family: var(--body); font-weight: 600; transform: scale(1.35); transform-origin: 50% 60%; }
+
+/* gradient text: negative letter-spacing pushes the last glyph (often ".") past the box,
+   where background-clip:text has no background to show — extend the painted area, keep layout */
+em, .logo b, .marquee-track b, .fact-n, .plan-hot .plan-price { padding: 0 .12em .08em 0; margin-right: -.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.stat strong { padding: 0 .1em; }
+.ch { padding-right: .1em; margin-right: -.1em; }
