@@ -14,17 +14,23 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /* ---------------- i18n ---------------- */
 const DICT = {
 sr: {
- 'meta.title': 'Mirracleo — Sajtovi napravljeni sa dušom',
+ 'meta.title': 'Mirracleo — Sajtovi koji su čudo',
  'meta.desc': 'Mirracleo nije agencija — samo ljudi koji ručno prave sajtove. Unikatan dizajn, čist kod, poštene cene od 400 do 800 €.',
  skip: 'Preskoči na sadržaj',
  'nav.about': 'O nama', 'nav.services': 'Usluge', 'nav.pricing': 'Cene', 'nav.process': 'Proces', 'nav.faq': 'Pitanja', 'nav.cta': 'Pišite nam',
  'hero.badge': 'Nismo agencija. Samo ljudi koji prave sajtove.',
- 'hero.t1': 'Pravimo sajtove', 'hero.t2': 'sa dušom.',
+ 'hero.t1': 'Pravimo sajtove', 'hero.t2': 'koji su čudo.',
+ 'ph.label': 'Naša filozofija', 'ph.pos': 'imenica · od lat. <b>miraculum</b> — čudo',
+ 'ph.d1': 'Čudo koje se još nije dogodilo, ali je već moguće.', 'ph.d2': 'Osoba koja se razlikuje od ostalih.',
+ 'ph.d3': 'Neobična sudbina ili retka igra okolnosti.', 'ph.d4': 'Lepota koju logika ne može da objasni.',
+ 'ph.d5': 'Sposobnost da se vidi neobično u običnom.',
+ 'ph.q': 'Onaj ko se ne uklapa u uobičajeno objašnjenje sveta. Ne zato što pokušava da bude poseban, već zato što u sebi nosi nešto jedinstveno.',
+ 'ph.end': 'Upravo takav pravimo <em>vaš sajt.</em>',
  'hero.sub': 'Mala ekipa dizajnera i programera. Bez menadžera, bez šablona, bez praznih priča — samo pažljiv rad i briga o svakom pikselu.',
  'hero.cta1': 'Započni projekat', 'hero.cta2': 'Pogledaj cene',
  'hero.priceLabel': 'cena sajta', 'hero.price': '400 € — 800 €', 'hero.timeLabel': 'rok izrade', 'hero.time': '1–4 nedelje', 'hero.langLabel': 'govorimo', 'hero.scroll': 'skroluj',
  'about.label': '01 — Ko smo mi',
- 'about.title': 'Nismo agencija. <em>Samo ljudi.</em>', 'about.c0': '// nije agencija — samo ljudi', 'about.c1': 'nekoliko ljudi koji vole web', 'about.c2': 'oni koji prave vaš sajt', 'about.c3': 'ručno', 'about.c4': 'vaš sajt', 'about.c5': '// sa dušom ♥',
+ 'about.title': 'Nismo agencija. <em>Samo ljudi.</em>', 'about.c0': '// nije agencija — samo ljudi', 'about.c1': 'nekoliko ljudi koji vole web', 'about.c2': 'oni koji prave vaš sajt', 'about.c3': 'ručno', 'about.c4': 'vaš sajt', 'about.c5': '// malo čudo ✦',
  'about.f1t': 'Direktan kontakt', 'about.f1d': 'Bez posrednika. Pišete onima koji zaista rade na vašem sajtu.',
  'about.f2t': 'Ručni rad', 'about.f2d': 'Nikakvih šablona. Svaki sajt dizajniramo od nule, baš za vas.',
  'about.f3t': 'Poštena cena', 'about.f3d': 'Od 400 do 800 €. Dogovaramo se unapred i cena se ne menja.',
@@ -63,20 +69,26 @@ sr: {
  'ct.sub': 'Opišite ideju u par rečenica — odgovaramo u roku od 24 sata.',
  'ct.name': 'Vaše ime', 'ct.contact': 'Email ili Telegram', 'ct.budget': 'Budžet', 'ct.unsure': 'Još ne znam', 'ct.msg': 'O projektu', 'ct.send': 'Pošalji',
  'ct.err': 'Popunite sva polja, molimo.', 'ct.ok': 'Otvaramo vaš email klijent — hvala! 🦁',
- 'ft.made': 'Napravljeno ručno, sa dušom.', 'ft.top': 'Nazad na vrh ↑'
+ 'ft.made': 'Svaki sajt je malo čudo.', 'ft.top': 'Nazad na vrh ↑'
 },
 ru: {
- 'meta.title': 'Mirracleo — Сайты, сделанные с душой',
+ 'meta.title': 'Mirracleo — Сайты, которые — чудо',
  'meta.desc': 'Mirracleo — не агентство, а люди, которые делают сайты руками. Уникальный дизайн, чистый код, честные цены от 400 до 800 €.',
  skip: 'Перейти к содержимому',
  'nav.about': 'О нас', 'nav.services': 'Услуги', 'nav.pricing': 'Цены', 'nav.process': 'Процесс', 'nav.faq': 'Вопросы', 'nav.cta': 'Написать',
  'hero.badge': 'Не агентство. Просто люди, которые делают сайты.',
- 'hero.t1': 'Делаем сайты', 'hero.t2': 'с душой.',
+ 'hero.t1': 'Делаем сайты,', 'hero.t2': 'которые —\u00a0чудо.',
+ 'ph.label': 'Наша философия', 'ph.pos': 'сущ. · от лат. <b>miraculum</b> — чудо',
+ 'ph.d1': 'Чудо, которое ещё не произошло, но уже возможно.', 'ph.d2': 'Человек, который отличается от остальных.',
+ 'ph.d3': 'Необычная судьба или редкое стечение обстоятельств.', 'ph.d4': 'Красота в том, что невозможно объяснить логикой.',
+ 'ph.d5': 'Способность видеть необычное в обычном.',
+ 'ph.q': 'Тот, кто не вписывается в обычное объяснение мира. Не потому, что пытается быть особенным, а потому, что несёт в себе нечто уникальное.',
+ 'ph.end': 'Именно таким мы делаем <em>ваш сайт.</em>',
  'hero.sub': 'Небольшая команда дизайнеров и разработчиков. Без менеджеров, без шаблонов, без воды — только внимательная работа и забота о каждом пикселе.',
  'hero.cta1': 'Начать проект', 'hero.cta2': 'Смотреть цены',
  'hero.priceLabel': 'цена сайта', 'hero.price': '400 € — 800 €', 'hero.timeLabel': 'сроки', 'hero.time': '1–4 недели', 'hero.langLabel': 'говорим на', 'hero.scroll': 'листайте',
  'about.label': '01 — Кто мы',
- 'about.title': 'Не агентство. <em>Просто люди.</em>', 'about.c0': '// не агентство — просто люди', 'about.c1': 'несколько людей, влюблённых в веб', 'about.c2': 'те, кто делает ваш сайт', 'about.c3': 'руками', 'about.c4': 'ваш сайт', 'about.c5': '// с душой ♥',
+ 'about.title': 'Не агентство. <em>Просто люди.</em>', 'about.c0': '// не агентство — просто люди', 'about.c1': 'несколько людей, влюблённых в веб', 'about.c2': 'те, кто делает ваш сайт', 'about.c3': 'руками', 'about.c4': 'ваш сайт', 'about.c5': '// маленькое чудо ✦',
  'about.f1t': 'Напрямую', 'about.f1d': 'Без посредников. Вы пишете тем, кто действительно делает ваш сайт.',
  'about.f2t': 'Ручная работа', 'about.f2d': 'Никаких шаблонов. Каждый сайт проектируем с нуля — именно под вас.',
  'about.f3t': 'Честная цена', 'about.f3d': 'От 400 до 800 €. Договариваемся заранее, и цена не меняется.',
@@ -115,7 +127,7 @@ ru: {
  'ct.sub': 'Опишите идею в паре предложений — ответим в течение 24 часов.',
  'ct.name': 'Ваше имя', 'ct.contact': 'Email или Telegram', 'ct.budget': 'Бюджет', 'ct.unsure': 'Пока не знаю', 'ct.msg': 'О проекте', 'ct.send': 'Отправить',
  'ct.err': 'Пожалуйста, заполните все поля.', 'ct.ok': 'Открываем ваш почтовый клиент — спасибо! 🦁',
- 'ft.made': 'Сделано руками, с душой.', 'ft.top': 'Наверх ↑'
+ 'ft.made': 'Каждый сайт — маленькое чудо.', 'ft.top': 'Наверх ↑'
 }};
 const EN = {
  'meta.title': document.title, 'meta.desc': $('meta[name=description]').content,
@@ -190,7 +202,7 @@ $$('.lang button').forEach(b => b.addEventListener('click', () => {
 function splitHero() {
   let i = 0;
   $$('.hero-title [data-split]').forEach(line => {
-    line.innerHTML = line.textContent.trim().split(/\s+/).map(w => `<span class="w"><span style="--i:${i++}">${w}</span></span>`).join(' ');
+    line.innerHTML = line.textContent.trim().split(/[ \t\n]+/).map(w => `<span class="w"><span style="--i:${i++}">${w}</span></span>`).join(' ');
   });
   $('.hero-title').setAttribute('aria-label', $$('.hero-title .line').map(l => l.textContent).join(' '));
 }
