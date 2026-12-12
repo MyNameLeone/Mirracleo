@@ -247,12 +247,13 @@ em { font-style: normal; background: var(--grad); background-size: 200% 100%; -w
 .lab-hint { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; display: flex; gap: 10px; align-items: center; width: max-content; max-width: calc(100% - 32px); padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(7,7,13,.7); backdrop-filter: blur(8px); font-size: 13px; color: #dfe3ff; }
 
 /* STATS */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 64px; }
 .stat { padding-top: 30px; border-top: 1px solid var(--line); }
 .stat strong { display: block; font: 800 clamp(56px, 7vw, 112px)/1 var(--display); letter-spacing: -.05em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stat strong b { font-weight: inherit; }
+.stat strong .lt { font-style: normal; margin-right: .16em; }
 .stat span { display: block; margin-top: 14px; color: var(--mute); max-width: 20ch; }
-@media (max-width: 800px) { .stats { grid-template-columns: 1fr 1fr; row-gap: 40px; } }
+@media (max-width: 800px) { .stats { grid-template-columns: 1fr 1fr; row-gap: 40px; } .stat:last-child { grid-column: 1 / -1; } }
 
 /* FAQ */
 .faq-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
