@@ -357,3 +357,6 @@ em { font-style: normal; background: var(--grad); background-size: 200% 100%; -w
 }
 .plan > .btn { margin-top: auto; }
 @media (max-width: 520px) { .ln { white-space: pre-wrap; text-indent: -1.2em; padding-left: 4em; } .ln::before { text-indent: 0; } }
+/* stats: centred */
+.stat { text-align: center; }
+.stat span { margin-inline: auto; }
