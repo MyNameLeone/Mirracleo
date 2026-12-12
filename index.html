@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LionsWeb — Websites made with soul</title>
+<meta name="description" content="LionsWeb is not an agency — just people who build websites by hand. Custom design, clean code, honest prices from €400 to €800.">
+<meta name="theme-color" content="#07070d">
+<meta property="og:title" content="LionsWeb — Websites made with soul">
+<meta property="og:description" content="Hand-crafted websites from €400 to €800. Serbian · English · Russian.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&family=Manrope:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"LionsWeb","description":"Hand-crafted websites with soul and attention to detail.","priceRange":"€400–€800","email":"MyNameIsLeone7@gmail.com","sameAs":["https://t.me/OneLeOne"],"availableLanguage":["sr","en","ru"]}
+</script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><canvas id="stars"></canvas></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress-bar" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo" aria-label="LionsWeb">
+    <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><path fill="url(#lg)" d="M20 2l4.2 5.6 6.8-1.6.4 7 6.2 3.2-3.6 6 2.4 6.6-6.8 1.6-2 6.8-6.4-2.8L14.8 38l-2-6.8L6 29.6l2.4-6.6-3.6-6L11 13.8l.4-7 6.8 1.6z"/><path fill="#07070d" d="M15 12h4v13h7v4H15z"/></svg>
+    <span>Lions<b>Web</b></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#services" data-i18n="nav.services">Services</a>
+    <a href="#pricing" data-i18n="nav.pricing">Prices</a>
+    <a href="#process" data-i18n="nav.process">Process</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language">
+      <span class="lang-pill" aria-hidden="true"></span>
+      <button data-lang="sr">SR</button><button data-lang="en">EN</button><button data-lang="ru">RU</button>
+    </div>
+    <a href="#contact" class="btn btn-sm magnetic" data-i18n="nav.cta">Let's talk</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero-fade" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="badge reveal"><span class="pulse"></span><span data-i18n="hero.badge">Not an agency. Just people who build websites.</span></p>
+    <h1 class="hero-title">
+      <span class="line" data-split data-i18n="hero.t1">We craft websites</span>
+      <span class="line grad" data-split data-i18n="hero.t2">with soul.</span>
+    </h1>
+    <div class="hero-row">
+      <p class="hero-sub reveal" data-i18n="hero.sub">A small crew of designers and developers. No managers, no templates, no fluff — just careful work and attention to every pixel.</p>
+      <div class="hero-cta reveal">
+        <a href="#contact" class="btn btn-main magnetic"><span data-i18n="hero.cta1">Start a project</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#pricing" class="btn btn-ghost magnetic" data-i18n="hero.cta2">See prices</a>
+      </div>
+    </div>
+    <div class="hero-meta reveal">
+      <div><small data-i18n="hero.priceLabel">price per website</small><strong data-i18n="hero.price">€400 — €800</strong></div>
+      <div><small data-i18n="hero.timeLabel">timeline</small><strong data-i18n="hero.time">1–4 weeks</strong></div>
+      <div><small data-i18n="hero.langLabel">we speak</small><strong>SR · EN · RU</strong></div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-hint" aria-hidden="true" tabindex="-1"><span data-i18n="hero.scroll">scroll</span><i></i></a>
+</section>
+
+<!-- MARQUEE (speed reacts to scroll) -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Design</span><b>✦</b><span>Motion</span><b>✦</b><span>WebGL</span><b>✦</b><span>Figma</span><b>✦</b><span>Astro</span><b>✦</b><span>Next.js</span><b>✦</b><span>SEO</span><b>✦</b><span>Accessibility</span><b>✦</b><span>Performance</span><b>✦</b><span>i18n</span><b>✦</b>
+    <span>Design</span><b>✦</b><span>Motion</span><b>✦</b><span>WebGL</span><b>✦</b><span>Figma</span><b>✦</b><span>Astro</span><b>✦</b><span>Next.js</span><b>✦</b><span>SEO</span><b>✦</b><span>Accessibility</span><b>✦</b><span>Performance</span><b>✦</b><span>i18n</span><b>✦</b>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label reveal" data-i18n="about.label">01 — Who we are</p>
+    <p class="manifesto" data-words data-i18n="about.text">We're not an agency. We're a few people who love the web and build it by hand. You talk directly to the ones who design and code your site. Every detail is deliberate — from the first sketch to the last millisecond of loading.</p>
+    <div class="facts">
+      <article class="fact spot reveal"><span class="fact-n">01</span><h3 data-i18n="about.f1t">Direct contact</h3><p data-i18n="about.f1d">No middlemen. You write to the people who actually build your site.</p></article>
+      <article class="fact spot reveal"><span class="fact-n">02</span><h3 data-i18n="about.f2t">Hand-crafted</h3><p data-i18n="about.f2d">Zero templates. Every site is designed from scratch, just for you.</p></article>
+      <article class="fact spot reveal"><span class="fact-n">03</span><h3 data-i18n="about.f3t">Fair price</h3><p data-i18n="about.f3d">From €400 to €800. We agree upfront and the price doesn't change.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="wrap">
+    <p class="label reveal" data-i18n="svc.label">02 — What we make</p>
+    <h2 class="h2 reveal" data-i18n="svc.title">Everything your site needs. <em>Nothing it doesn't.</em></h2>
+    <div class="bento">
+      <article class="card spot reveal c-wide">
+        <div class="card-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h8"/></svg></div>
+        <h3 data-i18n="svc.s1t">Landing page</h3><p data-i18n="svc.s1d">One page that sells. A clear message and a powerful first impression.</p>
+        <div class="mock" aria-hidden="true"><div class="mock-bar"><u></u><u></u><u></u></div><i></i><i></i><i></i><span></span></div>
+      </article>
+      <article class="card spot reveal">
+        <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3 data-i18n="svc.s2t">Business website</h3><p data-i18n="svc.s2d">A multi-page site for a company, studio, restaurant or personal brand.</p>
+      </article>
+      <article class="card spot reveal">
+        <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M3 4h3l2.5 11h10L21 7H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></div>
+        <h3 data-i18n="svc.s3t">Online shop</h3><p data-i18n="svc.s3d">A small, fast store with cart, payments and easy management.</p>
+      </article>
+      <article class="card spot reveal">
+        <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></div>
+        <h3 data-i18n="svc.s4t">Redesign</h3><p data-i18n="svc.s4d">Your old site gets a new life: modern look, better structure, more trust.</p>
+      </article>
+      <article class="card spot reveal c-wide">
+        <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3 data-i18n="svc.s5t">Speed & SEO</h3><p data-i18n="svc.s5d">Optimised up to 100 in Lighthouse. Google loves fast sites — and so do people.</p>
+        <div class="gauges" aria-hidden="true"><span>100</span><span>100</span><span>100</span><span>100</span></div>
+      </article>
+      <article class="card spot reveal">
+        <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></div>
+        <h3 data-i18n="svc.s6t">Care & support</h3><p data-i18n="svc.s6d">We stay with you after launch: edits, updates, advice.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label reveal" data-i18n="price.label">03 — Prices</p>
+    <h2 class="h2 reveal" data-i18n="price.title">Honest prices. <em>No surprises.</em></h2>
+    <p class="lead reveal" data-i18n="price.sub">The price depends on complexity. We agree on it before we start — and it stays the same.</p>
+    <div class="plans">
+      <article class="plan spot reveal">
+        <h3>Start</h3><p class="plan-d" data-i18n="price.p1d">Landing / one-page site</p>
+        <p class="plan-price" data-i18n="price.p1">€400</p>
+        <ul><li data-i18n="price.p1f1">Unique design</li><li data-i18n="price.p1f2">Up to 5 sections</li><li data-i18n="price.p1f3">Mobile-first</li><li data-i18n="price.p1f4">Basic SEO</li><li data-i18n="price.p1f5">Contact form</li><li data-i18n="price.p1f6">2 rounds of revisions</li></ul>
+        <p class="plan-time" data-i18n="price.p1t">≈ 1–2 weeks</p>
+        <a href="#contact" class="btn btn-ghost w100" data-plan="400" data-i18n="price.cta">Choose</a>
+      </article>
+      <article class="plan plan-hot spot reveal">
+        <span class="hot" data-i18n="price.hot">Most popular</span>
+        <h3>Standard</h3><p class="plan-d" data-i18n="price.p2d">Business website</p>
+        <p class="plan-price" data-i18n="price.p2">€600</p>
+        <ul><li data-i18n="price.p2f1">Up to 6 pages</li><li data-i18n="price.p2f2">Custom animations</li><li data-i18n="price.p2f3">Easy content editing</li><li data-i18n="price.p2f4">Up to 2 languages</li><li data-i18n="price.p2f5">Analytics & SEO setup</li><li data-i18n="price.p2f6">3 rounds of revisions</li></ul>
+        <p class="plan-time" data-i18n="price.p2t">≈ 2–3 weeks</p>
+        <a href="#contact" class="btn btn-main w100" data-plan="600" data-i18n="price.cta">Choose</a>
+      </article>
+      <article class="plan spot reveal">
+        <h3>Pro</h3><p class="plan-d" data-i18n="price.p3d">Complex project</p>
+        <p class="plan-price" data-i18n="price.p3">€800</p>
+        <ul><li data-i18n="price.p3f1">10+ pages</li><li data-i18n="price.p3f2">Advanced interactions & WebGL</li><li data-i18n="price.p3f3">Shop or booking system</li><li data-i18n="price.p3f4">Integrations (CRM, payments…)</li><li data-i18n="price.p3f5">Multiple languages</li><li data-i18n="price.p3f6">1 month of priority support</li></ul>
+        <p class="plan-time" data-i18n="price.p3t">≈ 3–4 weeks</p>
+        <a href="#contact" class="btn btn-ghost w100" data-plan="800" data-i18n="price.cta">Choose</a>
+      </article>
+    </div>
+    <p class="note reveal" data-i18n="price.note">Need something different? Write to us — we'll find a solution.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="wrap">
+    <p class="label reveal" data-i18n="proc.label">04 — How we work</p>
+    <h2 class="h2 reveal" data-i18n="proc.title">Four steps <em>to your site.</em></h2>
+    <ol class="steps">
+      <li class="step reveal"><span class="step-n">01</span><h3 data-i18n="proc.s1t">Conversation</h3><p data-i18n="proc.s1d">We listen, ask questions and understand your goal and audience.</p></li>
+      <li class="step reveal"><span class="step-n">02</span><h3 data-i18n="proc.s2t">Design</h3><p data-i18n="proc.s2d">A prototype in Figma. You see everything before a single line of code.</p></li>
+      <li class="step reveal"><span class="step-n">03</span><h3 data-i18n="proc.s3t">Development</h3><p data-i18n="proc.s3d">Clean, fast code, tested on every device and browser.</p></li>
+      <li class="step reveal"><span class="step-n">04</span><h3 data-i18n="proc.s4t">Launch</h3><p data-i18n="proc.s4d">We publish, set everything up and stay in touch.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- LAB: particle text -->
+<section class="lab" id="lab">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <p class="lab-hint"><span class="pulse"></span><span data-i18n="lab.hint">Touch it. Every pixel is alive — just like our work.</span></p>
+</section>
+
+<!-- STATS -->
+<section class="section stats-sec">
+  <div class="wrap">
+    <p class="label reveal" data-i18n="stats.label">05 — Details</p>
+    <h2 class="h2 reveal" data-i18n="stats.title">Obsessed <em>with details.</em></h2>
+    <div class="stats">
+      <div class="stat reveal"><strong data-count="100">0</strong><span data-i18n="stats.s1">Lighthouse score we aim for</span></div>
+      <div class="stat reveal"><strong>&lt;<b data-count="1">0</b>s</strong><span data-i18n="stats.s2">to first paint</span></div>
+      <div class="stat reveal"><strong data-count="3">0</strong><span data-i18n="stats.s3">languages we speak</span></div>
+      <div class="stat reveal"><strong data-count="0">0</strong><span data-i18n="stats.s4">templates used</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-head">
+      <p class="label reveal" data-i18n="faq.label">06 — Questions</p>
+      <h2 class="h2 reveal" data-i18n="faq.title">Frequently <em>asked.</em></h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary data-i18n="faq.q1">How long does it take?</summary><p data-i18n="faq.a1">From 1 to 4 weeks depending on complexity. We agree on the exact deadline at the start.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q2">What do I need to prepare?</summary><p data-i18n="faq.a2">Texts, logo and photos. If you don't have them — we'll help with that too.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q3">Can I edit the content myself?</summary><p data-i18n="faq.a3">Yes. On request we set up a simple editor so you can change texts and images without us.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q4">Do you work with clients outside Serbia?</summary><p data-i18n="faq.a4">Of course. We work remotely with the whole world and speak Serbian, English and Russian.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q5">How does payment work?</summary><p data-i18n="faq.a5">50% upfront, 50% at launch. No hidden costs.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q6">Are hosting and domain included?</summary><p data-i18n="faq.a6">They're not part of the price, but we'll help you choose them and set everything up.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="contact-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label reveal" data-i18n="ct.label">07 — Contact</p>
+    <h2 class="h2 big reveal" data-i18n="ct.title">Let's build something <em>you'll be proud of.</em></h2>
+    <p class="lead reveal" data-i18n="ct.sub">Describe your idea in a couple of sentences — we reply within 24 hours.</p>
+    <div class="ct-links reveal">
+      <a class="ct-link spot" href="https://t.me/OneLeOne" target="_blank" rel="noopener">
+        <span class="ct-ico"><svg viewBox="0 0 24 24"><path d="M21.5 4.5L2.8 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.8L23 5.9c.2-1-.7-1.8-1.5-1.4zM9.4 14.6l8.7-6.8-6.9 8.2"/></svg></span>
+        <span><small>Telegram</small><b>@OneLeOne</b></span>
+        <svg class="ct-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+      <a class="ct-link spot" href="mailto:MyNameIsLeone7@gmail.com">
+        <span class="ct-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg></span>
+        <span><small>Email</small><b>MyNameIsLeone7@gmail.com</b></span>
+        <svg class="ct-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+    <form class="form reveal" id="form" novalidate>
+      <label class="field"><input name="name" required placeholder=" " autocomplete="name"><span data-i18n="ct.name">Your name</span></label>
+      <label class="field"><input name="contact" required placeholder=" " autocomplete="email"><span data-i18n="ct.contact">Email or Telegram</span></label>
+      <fieldset class="budget full"><legend data-i18n="ct.budget">Budget</legend>
+        <label><input type="radio" name="budget" value="€400"><span>€400</span></label>
+        <label><input type="radio" name="budget" value="€600"><span>€600</span></label>
+        <label><input type="radio" name="budget" value="€800"><span>€800</span></label>
+        <label><input type="radio" name="budget" value="?" checked><span data-i18n="ct.unsure">Not sure yet</span></label>
+      </fieldset>
+      <label class="field full"><textarea name="msg" rows="4" required placeholder=" "></textarea><span data-i18n="ct.msg">About your project</span></label>
+      <button class="btn btn-main magnetic full" type="submit"><span data-i18n="ct.send">Send</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="form-status full" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="mark" id="mark" aria-hidden="true"><span class="mark-o">LionsWeb</span><span class="mark-f">LionsWeb</span></div>
+  <div class="wrap footer-row">
+    <span>© <span id="year">2026</span> LionsWeb · <span data-i18n="ft.made">Made by hand, with soul.</span></span>
+    <span class="footer-links"><a href="https://t.me/OneLeOne" target="_blank" rel="noopener">Telegram @OneLeOne</a><a href="mailto:MyNameIsLeone7@gmail.com">MyNameIsLeone7@gmail.com</a></span>
+    <a href="#top" data-i18n="ft.top">Back to top ↑</a>
+  </div>
+</footer>
+</body>
+</html>
