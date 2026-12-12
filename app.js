@@ -1,4 +1,4 @@
-/* Miracleo — vanilla JS, zero dependencies.
+/* Mirracleo — vanilla JS, zero dependencies.
    Effects re-implemented from ideas in open-source collections:
    React Bits (DecryptedText), Magic UI (NumberTicker), Aceternity (spotlight),
    ui-fx-kit (scramble text), React Bits (ScrollVelocity), Codrops/VFX-JS (shaders). */
@@ -14,8 +14,8 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /* ---------------- i18n ---------------- */
 const DICT = {
 sr: {
- 'meta.title': 'Miracleo — Sajtovi napravljeni sa dušom',
- 'meta.desc': 'Miracleo nije agencija — samo ljudi koji ručno prave sajtove. Unikatan dizajn, čist kod, poštene cene od 400 do 800 €.',
+ 'meta.title': 'Mirracleo — Sajtovi napravljeni sa dušom',
+ 'meta.desc': 'Mirracleo nije agencija — samo ljudi koji ručno prave sajtove. Unikatan dizajn, čist kod, poštene cene od 400 do 800 €.',
  skip: 'Preskoči na sadržaj',
  'nav.about': 'O nama', 'nav.services': 'Usluge', 'nav.pricing': 'Cene', 'nav.process': 'Proces', 'nav.faq': 'Pitanja', 'nav.cta': 'Pišite nam',
  'hero.badge': 'Nismo agencija. Samo ljudi koji prave sajtove.',
@@ -66,8 +66,8 @@ sr: {
  'ft.made': 'Napravljeno ručno, sa dušom.', 'ft.top': 'Nazad na vrh ↑'
 },
 ru: {
- 'meta.title': 'Miracleo — Сайты, сделанные с душой',
- 'meta.desc': 'Miracleo — не агентство, а люди, которые делают сайты руками. Уникальный дизайн, чистый код, честные цены от 400 до 800 €.',
+ 'meta.title': 'Mirracleo — Сайты, сделанные с душой',
+ 'meta.desc': 'Mirracleo — не агентство, а люди, которые делают сайты руками. Уникальный дизайн, чистый код, честные цены от 400 до 800 €.',
  skip: 'Перейти к содержимому',
  'nav.about': 'О нас', 'nav.services': 'Услуги', 'nav.pricing': 'Цены', 'nav.process': 'Процесс', 'nav.faq': 'Вопросы', 'nav.cta': 'Написать',
  'hero.badge': 'Не агентство. Просто люди, которые делают сайты.',
@@ -308,7 +308,7 @@ $$('[data-count]').forEach(el => cio.observe(el));
     c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
     const o = document.createElement('canvas'), ox = o.getContext('2d', { willReadFrequently: true }); o.width = W; o.height = H;
     // narrow screens: two lines so the letters stay big enough to read as particles
-    const lines = W < 640 ? ['MIRA', 'CLEO'] : ['MIRACLEO']; let fs = H * (lines.length > 1 ? .34 : .5);
+    const lines = W < 640 ? ['MIRRA', 'CLEO'] : ['MIRRACLEO']; let fs = H * (lines.length > 1 ? .34 : .5);
     const font = () => { ox.font = `800 ${fs}px Unbounded, sans-serif`; }; font();
     while (Math.max(...lines.map(l => ox.measureText(l).width)) > W * .88) { fs *= .94; font(); }
     ox.textAlign = 'center'; ox.textBaseline = 'middle'; ox.fillStyle = '#fff';
@@ -418,7 +418,7 @@ $('#form').addEventListener('submit', e => {
   ['name', 'contact', 'msg'].forEach(n => { const i = f[n], bad = !i.value.trim(); i.parentElement.classList.toggle('err', bad); if (bad) ok = false; });
   if (!ok) { st.textContent = t('ct.err'); return; }
   const body = `${f.name.value}\n${f.contact.value}\nBudget: ${f.budget.value}\n\n${f.msg.value}`;
-  location.href = `mailto:MyNameIsLeone7@gmail.com?subject=${encodeURIComponent('Miracleo — ' + f.name.value)}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:MyNameIsLeone7@gmail.com?subject=${encodeURIComponent('Mirracleo — ' + f.name.value)}&body=${encodeURIComponent(body)}`;
   st.textContent = t('ct.ok');
 });
 })();
