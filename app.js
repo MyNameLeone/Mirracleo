@@ -24,7 +24,7 @@ sr: {
  'hero.cta1': 'Započni projekat', 'hero.cta2': 'Pogledaj cene',
  'hero.priceLabel': 'cena sajta', 'hero.price': '400 € — 800 €', 'hero.timeLabel': 'rok izrade', 'hero.time': '1–4 nedelje', 'hero.langLabel': 'govorimo', 'hero.scroll': 'skroluj',
  'about.label': '01 — Ko smo mi',
- 'about.text': 'Nismo agencija. Mi smo nekoliko ljudi koji vole web i prave ga ručno. Razgovarate direktno sa onima koji dizajniraju i programiraju vaš sajt. Svaki detalj je promišljen — od prve skice do poslednje milisekunde učitavanja.',
+ 'about.title': 'Nismo agencija. <em>Samo ljudi.</em>', 'about.c0': '// nije agencija — samo ljudi', 'about.c1': 'nekoliko ljudi koji vole web', 'about.c2': 'oni koji prave vaš sajt', 'about.c3': 'ručno', 'about.c4': 'vaš sajt', 'about.c5': '// sa dušom ♥',
  'about.f1t': 'Direktan kontakt', 'about.f1d': 'Bez posrednika. Pišete onima koji zaista rade na vašem sajtu.',
  'about.f2t': 'Ručni rad', 'about.f2d': 'Nikakvih šablona. Svaki sajt dizajniramo od nule, baš za vas.',
  'about.f3t': 'Poštena cena', 'about.f3d': 'Od 400 do 800 €. Dogovaramo se unapred i cena se ne menja.',
@@ -76,7 +76,7 @@ ru: {
  'hero.cta1': 'Начать проект', 'hero.cta2': 'Смотреть цены',
  'hero.priceLabel': 'цена сайта', 'hero.price': '400 € — 800 €', 'hero.timeLabel': 'сроки', 'hero.time': '1–4 недели', 'hero.langLabel': 'говорим на', 'hero.scroll': 'листайте',
  'about.label': '01 — Кто мы',
- 'about.text': 'Мы не агентство. Мы — несколько человек, которые любят веб и делают его руками. Вы общаетесь напрямую с теми, кто рисует и пишет код вашего сайта. Каждая деталь продумана — от первого эскиза до последней миллисекунды загрузки.',
+ 'about.title': 'Не агентство. <em>Просто люди.</em>', 'about.c0': '// не агентство — просто люди', 'about.c1': 'несколько людей, влюблённых в веб', 'about.c2': 'те, кто делает ваш сайт', 'about.c3': 'руками', 'about.c4': 'ваш сайт', 'about.c5': '// с душой ♥',
  'about.f1t': 'Напрямую', 'about.f1d': 'Без посредников. Вы пишете тем, кто действительно делает ваш сайт.',
  'about.f2t': 'Ручная работа', 'about.f2d': 'Никаких шаблонов. Каждый сайт проектируем с нуля — именно под вас.',
  'about.f3t': 'Честная цена', 'about.f3d': 'От 400 до 800 €. Договариваемся заранее, и цена не меняется.',
@@ -173,10 +173,10 @@ function applyLang(l, animate) {
     if (animate && plain && el.offsetParent) scramble(el, v);
     else el.innerHTML = v;
   });
-  splitHero(); wrapWords();
+  splitHero();
   $$('.lang button').forEach((b, i) => {
     const on = b.dataset.lang === l; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
-    if (on) $('.lang-pill').style.transform = `translateX(${i * 38}px)`;
+    if (on) $('.lang-pill').style.transform = `translateX(${b.offsetLeft - 3}px)`;
   });
   const u = new URL(location); u.searchParams.set('lang', l); history.replaceState(null, '', u);
 }
@@ -194,13 +194,9 @@ function splitHero() {
   });
   $('.hero-title').setAttribute('aria-label', $$('.hero-title .line').map(l => l.textContent).join(' '));
 }
-/* manifesto: words lit by scroll progress */
-let mWords = [];
-function wrapWords() {
-  const el = $('[data-words]');
-  el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="mw${/LionsWeb|душ|dušom|soul|руками|ručno|hand/i.test(w) ? ' hl' : ''}">${w}</span>`).join(' ');
-  mWords = $$('.mw', el);
-}
+/* code window: lines get typed out when the editor scrolls into view */
+$$('#editor .ln').forEach((l, i) => l.style.setProperty('--l', i));
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $('#editor').classList.add('typed'); o.disconnect(); } }, { threshold: .4 }).observe($('#editor'));
 
 applyLang(pickLang(), false);
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
@@ -375,8 +371,8 @@ if (FINE && !RM) {
   else { const t0 = performance.now(); (function auto() { if (on) set((.5 + .45 * Math.sin((performance.now() - t0) / 2600)) * el.clientWidth, el.clientHeight * .5); requestAnimationFrame(auto); })(); }
 })();
 
-/* ---------------- scroll-driven: nav, progress, manifesto, process beam, marquee velocity ---------------- */
-const nav = $('#nav'), steps = $('.steps'), stepEls = $$('.step'), man = $('[data-words]'), track = $('.marquee-track'), root = document.documentElement;
+/* ---------------- scroll-driven: nav, progress, process beam, marquee velocity ---------------- */
+const nav = $('#nav'), steps = $('.steps'), stepEls = $$('.step'), track = $('.marquee-track'), root = document.documentElement;
 const links = $$('.nav-links a'), secs = links.map(a => $(a.getAttribute('href')));
 let lastY = scrollY, vel = 0, ticking = false;
 function onScroll() {
@@ -384,11 +380,6 @@ function onScroll() {
   if (dy > 6 && y > 400) nav.classList.add('hide'); else if (dy < -6) nav.classList.remove('hide');
   vel = clamp(vel + dy * .1, -40, 40);
   root.style.setProperty('--sp', (y / Math.max(1, root.scrollHeight - innerHeight)).toFixed(4));
-  const r = man.getBoundingClientRect();
-  if (r.bottom > 0 && r.top < innerHeight) {
-    const p = clamp((innerHeight * .85 - r.top) / (r.height + innerHeight * .3), 0, 1), n = Math.round(p * mWords.length);
-    mWords.forEach((w, i) => w.classList.toggle('on', i < n));
-  }
   const sr = steps.getBoundingClientRect();
   if (sr.bottom > -200 && sr.top < innerHeight) {
     const sp = clamp((innerHeight * .7 - sr.top) / (sr.height * .9 + 1), 0, 1);

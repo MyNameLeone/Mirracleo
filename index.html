@@ -9,7 +9,10 @@
 <meta property="og:title" content="LionsWeb — Websites made with soul">
 <meta property="og:description" content="Hand-crafted websites from €400 to €800. Serbian · English · Russian.">
 <meta property="og:type" content="website">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://mynameleone.github.io/lionsweb/assets/logo-640.png">
+<link rel="icon" href="assets/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/logo-160.png" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&family=Manrope:wght@400;500;600&display=swap">
@@ -27,7 +30,7 @@
 
 <header class="nav" id="nav">
   <a href="#top" class="logo" aria-label="LionsWeb">
-    <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><path fill="url(#lg)" d="M20 2l4.2 5.6 6.8-1.6.4 7 6.2 3.2-3.6 6 2.4 6.6-6.8 1.6-2 6.8-6.4-2.8L14.8 38l-2-6.8L6 29.6l2.4-6.6-3.6-6L11 13.8l.4-7 6.8 1.6z"/><path fill="#07070d" d="M15 12h4v13h7v4H15z"/></svg>
+    <img class="logo-mark" src="assets/logo-160.png" width="80" height="40" alt="" decoding="async">
     <span>Lions<b>Web</b></span>
   </a>
   <nav class="nav-links" aria-label="Main">
@@ -66,7 +69,6 @@
     </div>
     <div class="hero-meta reveal">
       <div><small data-i18n="hero.priceLabel">price per website</small><strong data-i18n="hero.price">€400 — €800</strong></div>
-      <div><small data-i18n="hero.timeLabel">timeline</small><strong data-i18n="hero.time">1–4 weeks</strong></div>
       <div><small data-i18n="hero.langLabel">we speak</small><strong>SR · EN · RU</strong></div>
     </div>
   </div>
@@ -86,7 +88,21 @@
   <div class="orb orb-a" aria-hidden="true"></div>
   <div class="wrap">
     <p class="label reveal" data-i18n="about.label">01 — Who we are</p>
-    <p class="manifesto" data-words data-i18n="about.text">We're not an agency. We're a few people who love the web and build it by hand. You talk directly to the ones who design and code your site. Every detail is deliberate — from the first sketch to the last millisecond of loading.</p>
+    <div class="about-grid">
+      <h2 class="h2 reveal" data-i18n="about.title">Not an agency. <em>Just people.</em></h2>
+      <div class="editor spot reveal" id="editor">
+        <div class="ed-bar"><i></i><i></i><i></i><span>lionsweb.js</span></div>
+        <pre class="code" aria-label="LionsWeb"><code><span class="ln"><span class="c" data-i18n="about.c0">// not an agency — just people</span></span>
+<span class="ln"><span class="k">const</span> <span class="v">lionsWeb</span> = {</span>
+<span class="ln">  <span class="p">agency</span>: <span class="b">false</span>,</span>
+<span class="ln">  <span class="p">team</span>: <span class="s">"<span data-i18n="about.c1">a few people who love the web</span>"</span>,</span>
+<span class="ln">  <span class="p">talkTo</span>: <span class="s">"<span data-i18n="about.c2">the ones who build your site</span>"</span>,</span>
+<span class="ln">  <span class="p">madeBy</span>: <span class="s">"<span data-i18n="about.c3">hand</span>"</span>,</span>
+<span class="ln">  <span class="p">details</span>: <span class="b">Infinity</span>,</span>
+<span class="ln">};</span>
+<span class="ln"><span class="v">lionsWeb</span>.<span class="f">build</span>(<span class="s">"<span data-i18n="about.c4">your site</span>"</span>); <span class="c" data-i18n="about.c5">// with soul ♥</span><span class="caret"></span></span></code></pre>
+      </div>
+    </div>
     <div class="facts">
       <article class="fact spot reveal"><span class="fact-n">01</span><h3 data-i18n="about.f1t">Direct contact</h3><p data-i18n="about.f1d">No middlemen. You write to the people who actually build your site.</p></article>
       <article class="fact spot reveal"><span class="fact-n">02</span><h3 data-i18n="about.f2t">Hand-crafted</h3><p data-i18n="about.f2d">Zero templates. Every site is designed from scratch, just for you.</p></article>
@@ -143,7 +159,6 @@
         <h3>Start</h3><p class="plan-d" data-i18n="price.p1d">Landing / one-page site</p>
         <p class="plan-price" data-i18n="price.p1">€400</p>
         <ul><li data-i18n="price.p1f1">Unique design</li><li data-i18n="price.p1f2">Up to 5 sections</li><li data-i18n="price.p1f3">Mobile-first</li><li data-i18n="price.p1f4">Basic SEO</li><li data-i18n="price.p1f5">Contact form</li><li data-i18n="price.p1f6">2 rounds of revisions</li></ul>
-        <p class="plan-time" data-i18n="price.p1t">≈ 1–2 weeks</p>
         <a href="#contact" class="btn btn-ghost w100" data-plan="400" data-i18n="price.cta">Choose</a>
       </article>
       <article class="plan plan-hot spot reveal">
@@ -151,14 +166,12 @@
         <h3>Standard</h3><p class="plan-d" data-i18n="price.p2d">Business website</p>
         <p class="plan-price" data-i18n="price.p2">€600</p>
         <ul><li data-i18n="price.p2f1">Up to 6 pages</li><li data-i18n="price.p2f2">Custom animations</li><li data-i18n="price.p2f3">Easy content editing</li><li data-i18n="price.p2f4">Up to 2 languages</li><li data-i18n="price.p2f5">Analytics & SEO setup</li><li data-i18n="price.p2f6">3 rounds of revisions</li></ul>
-        <p class="plan-time" data-i18n="price.p2t">≈ 2–3 weeks</p>
         <a href="#contact" class="btn btn-main w100" data-plan="600" data-i18n="price.cta">Choose</a>
       </article>
       <article class="plan spot reveal">
         <h3>Pro</h3><p class="plan-d" data-i18n="price.p3d">Complex project</p>
         <p class="plan-price" data-i18n="price.p3">€800</p>
         <ul><li data-i18n="price.p3f1">10+ pages</li><li data-i18n="price.p3f2">Advanced interactions & WebGL</li><li data-i18n="price.p3f3">Shop or booking system</li><li data-i18n="price.p3f4">Integrations (CRM, payments…)</li><li data-i18n="price.p3f5">Multiple languages</li><li data-i18n="price.p3f6">1 month of priority support</li></ul>
-        <p class="plan-time" data-i18n="price.p3t">≈ 3–4 weeks</p>
         <a href="#contact" class="btn btn-ghost w100" data-plan="800" data-i18n="price.cta">Choose</a>
       </article>
     </div>
@@ -208,7 +221,6 @@
       <h2 class="h2 reveal" data-i18n="faq.title">Frequently <em>asked.</em></h2>
     </div>
     <div class="faq">
-      <details class="reveal"><summary data-i18n="faq.q1">How long does it take?</summary><p data-i18n="faq.a1">From 1 to 4 weeks depending on complexity. We agree on the exact deadline at the start.</p></details>
       <details class="reveal"><summary data-i18n="faq.q2">What do I need to prepare?</summary><p data-i18n="faq.a2">Texts, logo and photos. If you don't have them — we'll help with that too.</p></details>
       <details class="reveal"><summary data-i18n="faq.q3">Can I edit the content myself?</summary><p data-i18n="faq.a3">Yes. On request we set up a simple editor so you can change texts and images without us.</p></details>
       <details class="reveal"><summary data-i18n="faq.q4">Do you work with clients outside Serbia?</summary><p data-i18n="faq.a4">Of course. We work remotely with the whole world and speak Serbian, English and Russian.</p></details>
@@ -257,7 +269,7 @@
 <footer class="footer">
   <div class="mark" id="mark" aria-hidden="true"><span class="mark-o">LionsWeb</span><span class="mark-f">LionsWeb</span></div>
   <div class="wrap footer-row">
-    <span>© <span id="year">2026</span> LionsWeb · <span data-i18n="ft.made">Made by hand, with soul.</span></span>
+    <span class="footer-brand"><img src="assets/logo-160.png" width="64" height="32" alt="LionsWeb" loading="lazy" decoding="async">© <span id="year">2026</span> LionsWeb · <span data-i18n="ft.made">Made by hand, with soul.</span></span>
     <span class="footer-links"><a href="https://t.me/OneLeOne" target="_blank" rel="noopener">Telegram @OneLeOne</a><a href="mailto:MyNameIsLeone7@gmail.com">MyNameIsLeone7@gmail.com</a></span>
     <a href="#top" data-i18n="ft.top">Back to top ↑</a>
   </div>
