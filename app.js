@@ -14,12 +14,12 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /* ---------------- i18n ---------------- */
 const DICT = {
 sr: {
- 'meta.title': 'Mirracleo — Sajtovi koji su čudo',
+ 'meta.title': 'Mirracleo — Ne pravimo sajtove, već čudo',
  'meta.desc': 'Mirracleo nije agencija — samo ljudi koji ručno prave sajtove. Unikatan dizajn, čist kod, poštene cene od 400 do 800 €.',
  skip: 'Preskoči na sadržaj',
  'nav.about': 'O nama', 'nav.services': 'Usluge', 'nav.pricing': 'Cene', 'nav.process': 'Proces', 'nav.faq': 'Pitanja', 'nav.cta': 'Pišite nam',
  'hero.badge': 'Nismo agencija. Samo ljudi koji prave sajtove.',
- 'hero.t1': 'Pravimo sajtove', 'hero.t2': 'koji su čudo.',
+ 'hero.t1': 'Ne pravimo sajtove,', 'hero.t2': 'već\u00a0čudo.',
  'hero.sub': 'Mala ekipa dizajnera i programera. Bez menadžera, bez šablona, bez praznih priča — samo pažljiv rad i briga o svakom pikselu.',
  'hero.cta1': 'Započni projekat', 'hero.cta2': 'Pogledaj cene',
  'hero.priceLabel': 'cena sajta', 'hero.price': '400 € — 800 €', 'hero.timeLabel': 'rok izrade', 'hero.time': '1–4 nedelje', 'hero.langLabel': 'govorimo', 'hero.scroll': 'skroluj',
@@ -66,12 +66,12 @@ sr: {
  'ft.made': 'Svaki sajt je malo čudo.', 'ft.top': 'Nazad na vrh ↑'
 },
 ru: {
- 'meta.title': 'Mirracleo — Сайты, которые — чудо',
+ 'meta.title': 'Mirracleo — Создаём не сайты, а чудо',
  'meta.desc': 'Mirracleo — не агентство, а люди, которые делают сайты руками. Уникальный дизайн, чистый код, честные цены от 400 до 800 €.',
  skip: 'Перейти к содержимому',
  'nav.about': 'О нас', 'nav.services': 'Услуги', 'nav.pricing': 'Цены', 'nav.process': 'Процесс', 'nav.faq': 'Вопросы', 'nav.cta': 'Написать',
  'hero.badge': 'Не агентство. Просто люди, которые делают сайты.',
- 'hero.t1': 'Делаем сайты,', 'hero.t2': 'которые —\u00a0чудо.',
+ 'hero.t1': 'Создаём не сайты,', 'hero.t2': 'а\u00a0чудо.',
  'hero.sub': 'Небольшая команда дизайнеров и разработчиков. Без менеджеров, без шаблонов, без воды — только внимательная работа и забота о каждом пикселе.',
  'hero.cta1': 'Начать проект', 'hero.cta2': 'Смотреть цены',
  'hero.priceLabel': 'цена сайта', 'hero.price': '400 € — 800 €', 'hero.timeLabel': 'сроки', 'hero.time': '1–4 недели', 'hero.langLabel': 'говорим на', 'hero.scroll': 'листайте',
