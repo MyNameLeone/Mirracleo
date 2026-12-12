@@ -1,4 +1,4 @@
-# LionsWeb
+# Miracleo
 
 Not an agency — just people who build websites by hand, with soul and attention to detail.
 Websites from €400 to €800. Serbian · English · Russian.
