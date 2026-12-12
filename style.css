@@ -100,7 +100,7 @@ em { font-style: normal; background: var(--grad); background-size: 200% 100%; -w
 .badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border: 1px solid rgba(196,204,255,.14); border-radius: 999px; background: rgba(7,7,13,.45); backdrop-filter: blur(10px); font-size: 14px; color: #dfe3ff; }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74,222,128,.6); animation: pulse 2s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
-.hero-title { margin: 28px 0 34px; font-size: clamp(32px, 10.4vw, 156px); line-height: 1; font-weight: 800; letter-spacing: -.05em; overflow-wrap: normal; }
+.hero-title { margin: 24px 0 28px; font-size: clamp(31px, 6.4vw, 96px); line-height: 1.02; max-width: 14ch; font-weight: 800; letter-spacing: -.05em; overflow-wrap: normal; }
 .hero-title .line { display: block; }
 /* mask box is padded so Cyrillic descenders (у, д, р, щ) and diacritics (š, č) are never clipped */
 .hero-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .04em .24em; margin: -.06em -.04em -.24em; }
@@ -366,3 +366,5 @@ em { font-style: normal; background: var(--grad); background-size: 200% 100%; -w
 .stat span { margin-inline: auto; }
 @media (max-width: 640px) { .lab { height: 420px; } .lab-hint { bottom: 16px; } }
 
+
+.stat strong.inf { font-family: var(--body); font-weight: 600; transform: scale(1.35); transform-origin: 50% 60%; }
