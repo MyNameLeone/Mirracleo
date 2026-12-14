@@ -8,6 +8,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(pointer: fine)').matches;
+/* phones & touch tablets: lighter effects, fewer frames */
+const LITE = matchMedia('(hover: none), (max-width: 767px)').matches;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -236,10 +238,16 @@ $$('[data-count]').forEach(el => cio.observe(el));
   const c = $('#gl'), g = c.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power' });
   if (!g) return;
   const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  const fs = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
+  const fs = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+  precision highp float;
+  #else
+  precision mediump float;
+  #endif
+  #define OCT ${LITE ? 4 : 5}
+  uniform vec2 r;uniform float t;uniform vec2 m;
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+  float n(vec2 p){vec2 i=mod(floor(p),289.),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<OCT;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
   void main(){
     vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;vec2 mm=(m-.5)*vec2(r.x/r.y,1.);
     float d=length(p-mm);
@@ -252,7 +260,7 @@ $$('[data-count]').forEach(el => cio.observe(el));
     c=mix(c,mix(vec3(.75,.7,1.),vec3(.45,.9,1.),w.y),pow(smoothstep(.72,1.,f),3.)*.8);
     c+=vec3(.5,.3,1.)*.16*exp(-d*3.2);
     c*=smoothstep(1.3,.15,length((uv-vec2(.64,.5))*vec2(1.25,1.)));
-    c+=(h(gl_FragCoord.xy+t)-.5)*.02;
+    c+=(h(mod(gl_FragCoord.xy+t,289.))-.5)*.02;
     gl_FragColor=vec4(c,1.);
   }`;
   const sh = (type, src) => { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); return s; };
@@ -264,18 +272,20 @@ $$('[data-count]').forEach(el => cio.observe(el));
   const loc = g.getAttribLocation(pr, 'p'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
   const uR = g.getUniformLocation(pr, 'r'), uT = g.getUniformLocation(pr, 't'), uM = g.getUniformLocation(pr, 'm');
   // soft image → low resolution is invisible; drop further on slow GPUs
-  let scale = .5, vis = true, raf, slow = 0, last = 0;
+  let scale = LITE ? .32 : .5, vis = true, raf, slow = 0, last = 0, lastDraw = 0;
   const tm = { x: .7, y: .55 }, cm = { x: .7, y: .55 };
   const size = () => { c.width = c.clientWidth * scale | 0; c.height = c.clientHeight * scale | 0; g.viewport(0, 0, c.width, c.height); g.uniform2f(uR, c.width, c.height); };
   size(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 150); }, { passive: true });
   addEventListener('pointermove', e => { tm.x = e.clientX / innerWidth; tm.y = 1 - e.clientY / innerHeight; }, { passive: true });
   const t0 = performance.now();
   const loop = now => {
-    if (last && now - last > 24 && ++slow > 30 && scale > .3) { scale *= .75; slow = 0; size(); }
-    last = now; cm.x = lerp(cm.x, tm.x, .04); cm.y = lerp(cm.y, tm.y, .04);
+    if (vis && !RM) raf = requestAnimationFrame(loop);
+    if (LITE && now - lastDraw < 32) return; // phones: 30 fps is plenty for a slow liquid
+    const fb = LITE ? 48 : 24;
+    if (last && now - last > fb && ++slow > 20 && scale > .2) { scale *= .8; slow = 0; size(); }
+    last = now; lastDraw = now; cm.x = lerp(cm.x, tm.x, .04); cm.y = lerp(cm.y, tm.y, .04);
     g.uniform1f(uT, RM ? 12 : (now - t0) / 1000); g.uniform2f(uM, cm.x, cm.y);
     g.drawArrays(g.TRIANGLES, 0, 3);
-    if (vis && !RM) raf = requestAnimationFrame(loop);
   };
   const start = () => { cancelAnimationFrame(raf); last = 0; if (vis && !document.hidden) raf = requestAnimationFrame(loop); };
   new IntersectionObserver(([e]) => { vis = e.isIntersecting; start(); }).observe(c);
@@ -294,10 +304,10 @@ $$('[data-count]').forEach(el => cio.observe(el));
     S = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, z: .2 + Math.random() * .8, r: .4 + Math.random() * 1.1,
       p: Math.random() * 6.28, s: .4 + Math.random() * 1.2, c: COL[Math.random() * COL.length | 0] }));
   };
-  build(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); }, { passive: true });
+  build(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (LITE) loop(performance.now()); }, 200); }, { passive: true });
   const loop = now => {
-    requestAnimationFrame(loop);
-    if (document.hidden || now - last < 33) return; last = now;
+    if (!LITE) requestAnimationFrame(loop);
+    if (!LITE && (document.hidden || now - last < 33)) return; last = now;
     const dy = scrollY - sy; sy = scrollY; x.clearRect(0, 0, W, H);
     for (const s of S) {
       s.y -= .06 * s.z + dy * .08 * s.z; s.x += Math.sin(now / 9000 + s.p) * .03;
@@ -382,31 +392,38 @@ if (FINE && !RM) {
   const set = (px, py) => { el.style.setProperty('--mx', px + 'px'); el.style.setProperty('--my', py + 'px'); };
   if (FINE) addEventListener('pointermove', e => { if (!on) return; const r = el.getBoundingClientRect(); set(e.clientX - r.left, e.clientY - r.top); }, { passive: true });
   else if (RM) set(el.clientWidth / 2, el.clientHeight / 2);
-  else { const t0 = performance.now(); (function auto() { if (on) set((.5 + .45 * Math.sin((performance.now() - t0) / 2600)) * el.clientWidth, el.clientHeight * .5); requestAnimationFrame(auto); })(); }
+  else { const t0 = performance.now(); let raf = 0, lt = 0; const auto = now => { raf = on ? requestAnimationFrame(auto) : 0; if (now - lt < 33) return; lt = now; set((.5 + .45 * Math.sin((now - t0) / 2600)) * el.clientWidth, el.clientHeight * .5); };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !raf) raf = requestAnimationFrame(auto); }).observe(el); }
 })();
 
 /* ---------------- scroll-driven: nav, progress, process beam, marquee velocity ---------------- */
-const nav = $('#nav'), steps = $('.steps'), stepEls = $$('.step'), track = $('.marquee-track'), root = document.documentElement;
+const bar = $('.progress-bar'), nav = $('#nav'), steps = $('.steps'), stepEls = $$('.step'), track = $('.marquee-track'), root = document.documentElement;
 const links = $$('.nav-links a'), secs = links.map(a => $(a.getAttribute('href')));
 let lastY = scrollY, vel = 0, ticking = false;
+let docH = 0; const measureDoc = () => { docH = Math.max(1, root.scrollHeight - innerHeight); };
+measureDoc(); addEventListener('resize', measureDoc, { passive: true }); addEventListener('load', measureDoc);
+if ('ResizeObserver' in window) new ResizeObserver(measureDoc).observe(document.body);
 function onScroll() {
+  // reads
   const y = scrollY, dy = y - lastY; lastY = y;
+  const sr = steps.getBoundingClientRect(), H = innerHeight;
+  let cur = -1; if (!LITE) secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < H * .4) cur = i; });
+  // writes
   if (dy > 6 && y > 400) nav.classList.add('hide'); else if (dy < -6) nav.classList.remove('hide');
   vel = clamp(vel + dy * .1, -40, 40);
-  root.style.setProperty('--sp', (y / Math.max(1, root.scrollHeight - innerHeight)).toFixed(4));
-  const sr = steps.getBoundingClientRect();
-  if (sr.bottom > -200 && sr.top < innerHeight) {
-    const sp = clamp((innerHeight * .7 - sr.top) / (sr.height * .9 + 1), 0, 1);
+  bar.style.transform = `scaleX(${(y / docH).toFixed(4)})`;
+  if (sr.bottom > -200 && sr.top < H) {
+    const sp = clamp((H * .7 - sr.top) / (sr.height * .9 + 1), 0, 1);
     steps.style.setProperty('--prog', sp.toFixed(3));
     stepEls.forEach((s, i) => s.classList.toggle('lit', sp >= i / (stepEls.length - 1) - .02));
   }
-  let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
-  links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  if (!LITE) links.forEach((a, i) => a.classList.toggle('on', i === cur));
   ticking = false;
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
-if (!RM) {
+if (LITE) track.classList.add('css-run');
+else if (!RM) {
   let half = 0, mx = 0, mvis = true;
   const measure = () => { half = track.scrollWidth / 2; }; measure();
   addEventListener('resize', measure, { passive: true }); if (document.fonts) document.fonts.ready.then(measure);

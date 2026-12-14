@@ -50,7 +50,7 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
 .bg-grid { position: absolute; inset: 0; background-image: radial-gradient(rgba(196,204,255,.11) 1px, transparent 1.3px); background-size: 30px 30px;
   -webkit-mask-image: radial-gradient(90% 75% at 50% 45%, #000 20%, transparent 85%); mask-image: radial-gradient(90% 75% at 50% 45%, #000 20%, transparent 85%); }
 #stars { position: absolute; inset: 0; width: 100%; height: 100%; }
-.progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; background: var(--grad); transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); box-shadow: 0 0 12px var(--violet); }
+.progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 0 12px var(--violet); }
 
 /* NAV */
 .nav { position: fixed; z-index: 50; top: 14px; left: 50%; translate: -50% 0; width: min(1260px, calc(100% - 24px));
@@ -401,3 +401,16 @@ em { font-style: normal; background: var(--grad); -webkit-background-clip: text;
 em, .logo b, .marquee-track b, .fact-n, .plan-hot .plan-price { padding: 0 .12em .08em 0; margin-right: -.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .stat strong { padding: 0 .1em; }
 .ch { padding-right: .1em; margin-right: -.1em; }
+
+/* ---------- phones & touch: same look, far less work per frame ---------- */
+.marquee-track.css-run { animation: marq 38s linear infinite; }
+@keyframes marq { to { transform: translate3d(-50%, 0, 0); } }
+@media (hover: none), (max-width: 767px) {
+  .grain { display: none; }                                   /* full-screen overlay = extra layer on every frame */
+  .nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(12,11,24,.92); }
+  .badge, .btn-ghost, .lab-hint { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .badge { background: rgba(12,11,24,.7); }
+  .orb { animation: none; }
+  .spark { filter: none; }
+  .ch::after { text-shadow: 0 0 .15em #c4b5fd; }
+}
